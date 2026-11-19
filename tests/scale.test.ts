@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { seriesRadius } from '../skills/rob-janoff-design/scripts/lib/golden-series.ts';
 import { hiddenAt, measureScale, toPixels, type Detail } from '../skills/rob-janoff-design/scripts/lib/scale.ts';
 import { assertClose } from './helpers/assert-close.ts';
 
+// The refreshed cat widens the gap between each ear and the head to 16.53 units, so it shows at 48 px.
+const CAT_EAR_GAP = 16.53;
 const RING = 'M-100 0 A100 100 0 0 1 100 0 A100 100 0 0 1 -100 0 Z M-90 0 A90 90 0 0 1 90 0 A90 90 0 0 1 -90 0 Z';
 
 describe('measureScale frame', () => {
@@ -22,9 +23,9 @@ describe('measureScale frame', () => {
 });
 
 describe('toPixels', () => {
-  it('is measurement × px ÷ frame, as in the ruler-and-compass reference', () => {
+  it('is measurement × px ÷ frame, as in the drawing-and-tests reference', () => {
     assertClose(toPixels(10, 48, 700), 0.69, 0.005);
-    assertClose(toPixels(2 * seriesRadius(240, 7), 48, 700), 1.13, 0.005);
+    assertClose(toPixels(CAT_EAR_GAP, 48, 700), 1.13, 0.005);
   });
 });
 
@@ -90,7 +91,7 @@ describe('measureScale details', () => {
     assert.deepEqual(units, [...units].sort((a, b) => a - b));
   });
 
-  it('measures the D7 gap between the ear and the head in the cat logo', () => {
+  it('measures the gap between the ear and the head in the cat logo', () => {
     const cat = readFileSync(new URL('../skills/rob-janoff-design/examples/cat/after.svg', import.meta.url), 'utf8');
     const report = measureScale(cat);
     const earGap = gapsOf(report).find((gap) => gap.contours.includes(3));
@@ -98,7 +99,7 @@ describe('measureScale details', () => {
     assert.equal(report.frame, 700);
     assert.ok(earGap);
     assert.deepEqual(earGap.contours, [1, 3]);
-    assertClose(earGap.units, 2 * seriesRadius(240, 7), 0.5);
+    assertClose(earGap.units, CAT_EAR_GAP, 0.5);
   });
 });
 

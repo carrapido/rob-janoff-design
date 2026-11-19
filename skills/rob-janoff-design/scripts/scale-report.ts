@@ -17,7 +17,7 @@ import { hiddenAt, measureScale, toPixels, type Detail, type ScaleReport } from 
 type Request = { file: string; target: number };
 
 const USAGE = 'Usage: node scale-report.ts <logo.svg> [--target <px>]';
-// The README's cat keeps its D7 gap visible at 48 px; at 16 px small details are expected to go.
+// The README's cat keeps its 16.53-unit gap visible at 48 px; at 16 px small details are expected to go.
 const DEFAULT_TARGET = 48;
 const REPORT_SIZES = [256, 48, 16];
 const LABEL_WIDTH = 40;

@@ -1,5 +1,5 @@
 // Turns "the on-screen size of a detail is measurement × px ÷ frame width" into numbers.
-// The rule: references/04-ruler-and-compass.md, section 4.
+// The rule: references/04-drawing-and-tests.md, section 3.
 import { flattenContour } from './contours.ts';
 import { closestPointOnSegment, cross, distance, midpoint, subtract, type Point } from './geometry.ts';
 import { readViewBox } from './svg-document.ts';

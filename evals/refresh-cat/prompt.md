@@ -5,7 +5,7 @@ tags: [refresh]
 max_turns: 80
 timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill]
-expected_outcome: A short critique, then three refresh options of growing change (rebuild on the series, refine, rethink one element) that keep the cat's silhouette, each shown beside the original, and a stop for the client's pick.
+expected_outcome: A short critique, then three refresh options of growing change (clean rebuild, refine, rethink one element) that keep the cat's silhouette, each shown beside the original, and a stop for the client's pick.
 ---
 
 People already know our logo, a geometric cat for a developer and video editor's personal brand. Refresh it without losing what they recognize. This is its SVG:
