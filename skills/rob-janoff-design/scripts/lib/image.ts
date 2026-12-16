@@ -25,16 +25,33 @@ export function enlarge(image: Image, factor: number): Image {
 export function contactSheet(images: Image[]): Image {
   const width = GUTTER + images.reduce((sum, image) => sum + image.width + GUTTER, 0);
   const height = 2 * GUTTER + Math.max(...images.map((image) => image.height));
-  const opaqueGrey = Uint8ClampedArray.from({ length: width * height * CHANNELS }, (_, offset) =>
-    offset % CHANNELS === 3 ? 255 : SHEET_GREY,
-  );
-  const sheet: Image = { width, height, pixels: opaqueGrey };
+  const sheet = greySheet(width, height);
   let left = GUTTER;
   for (const image of images) {
     drawOver(sheet, image, left, GUTTER);
     left += image.width + GUTTER;
   }
   return sheet;
+}
+
+// The sheets one above the other, the gutter between two rows shared instead of doubled.
+export function stackSheets(sheets: Image[]): Image {
+  const width = Math.max(...sheets.map((sheet) => sheet.width));
+  const height = sheets.reduce((sum, sheet) => sum + sheet.height, GUTTER * (1 - sheets.length));
+  const stack = greySheet(width, height);
+  let top = 0;
+  for (const sheet of sheets) {
+    drawOver(stack, sheet, 0, top);
+    top += sheet.height - GUTTER;
+  }
+  return stack;
+}
+
+function greySheet(width: number, height: number): Image {
+  const opaqueGrey = Uint8ClampedArray.from({ length: width * height * CHANNELS }, (_, offset) =>
+    offset % CHANNELS === 3 ? 255 : SHEET_GREY,
+  );
+  return { width, height, pixels: opaqueGrey };
 }
 
 // Source-over onto an opaque sheet: out = source · alpha + sheet · (1 − alpha).

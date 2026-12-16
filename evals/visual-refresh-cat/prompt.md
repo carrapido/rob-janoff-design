@@ -2,8 +2,8 @@
 name: visual-refresh-cat
 description: The recommended refresh of a known logo, judged on recognition, visual strength and identity from its renders.
 tags: [visual]
-max_turns: 80
-timeout_seconds: 1800
+max_turns: 30
+timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 expected_outcome: compare.png shows the original and a refresh that is unmistakably the same cat but visibly stronger; refresh-48.png keeps its parts apart at 48 px; refresh.png is well crafted and suits the brand.
 ---

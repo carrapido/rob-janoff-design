@@ -1,0 +1,147 @@
+<!-- No doctype, html, head or body tags: page tools such as claude.ai artifacts wrap the file in
+     their own skeleton, and a browser opening the file adds them itself. -->
+<title>Brand name · concepts</title> <!-- Put the brand here too: page tools name the page from this tag. -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root { --paper: #f4f2ee; --card: #ffffff; --ink: #1a1a1a; --muted: #5f5a52; --accent: #b4532a; --line: #ddd8cf;
+          --sample: #fbfaf7; --sample-dark: #141414; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #1b1a18; --card: #26241f; --ink: #f1ede6; --muted: #b3ab9f; --accent: #e08a5f; --line: #3a362f; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #1b1a18; --card: #26241f; --ink: #f1ede6; --muted: #b3ab9f; --accent: #e08a5f; --line: #3a362f; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+         background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  header { max-width: 1200px; margin: 0 auto 24px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  #concepts { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); max-width: 1200px; margin: 0 auto; }
+  .concept { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .concept.recommended { border: 2px solid var(--accent); }
+  .concept.recommended h2::after { content: "Recommended"; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 12px; vertical-align: middle; }
+  .concept h2 { margin: 0 0 2px; font-size: 18px; }
+  .concept .type { margin: 0 0 12px; color: var(--muted); }
+  .concept dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 16px 0 0; }
+  .concept dt { font-weight: 600; }
+  .concept dd { margin: 0; }
+  .ladder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+  .ladder figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  .ladder figcaption { color: var(--muted); font-size: 12px; }
+  /* The ground sits on a frame, not on the image: a CSS filter recolors an element's own background too. */
+  .ladder .frame, .ladder canvas { display: block; overflow: hidden; background: var(--sample); border-radius: 4px; }
+  .ladder .frame.on-dark { background: var(--sample-dark); }
+  .ladder .frame.avatar { border-radius: 50%; }
+  .ladder img { display: block; max-width: 100%; height: auto; }
+  .ladder canvas { width: 128px; height: 128px; image-rendering: pixelated; }
+  .one-ink img { filter: brightness(0); }
+  .on-dark img { filter: brightness(0) invert(1); }
+  #also { max-width: 1200px; margin: 24px auto 0; color: var(--muted); }
+  .error { color: var(--accent); font-weight: 600; }
+</style>
+
+<header>
+  <h1 id="title">Logo concepts</h1>
+  <p>One ink first: color comes after you pick. The 16 px view is enlarged ×8 to show its real pixels.</p>
+</header>
+
+<!-- FILL ONLY THIS BLOCK. data-brand is the brand name; data-mode is "concepts" (three articles) or
+     "preview" (one article, color SVG). Paste each SVG as it is; keep the class names. -->
+<section id="concepts" data-brand="Brand name" data-mode="concepts">
+  <article class="concept recommended">
+    <h2>A · Concept name</h2>
+    <p class="type">Mark type</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><circle cx="128" cy="128" r="96" fill="#111"/></svg>
+    <dl><dt>Idea</dt><dd>One sentence.</dd><dt>Wink</dt><dd>What makes the viewer smile.</dd><dt>Risk</dt><dd>One honest risk.</dd></dl>
+  </article>
+</section>
+<p id="also">Also considered: runner-up one · runner-up two</p>
+<!-- END OF THE BLOCK TO FILL -->
+
+<script>
+  const CONCEPT_SIZES = [256, 48];
+  const PREVIEW_SIZES = [64, 32];
+  const PIXEL_SIZE = 16;
+
+  showConcepts(document.getElementById('concepts'));
+
+  function showConcepts(section) {
+    const heading = `${section.dataset.brand} · ${section.dataset.mode === 'preview' ? 'preview' : 'concepts'}`;
+    document.getElementById('title').textContent = heading;
+    document.title = heading;
+    for (const article of section.querySelectorAll('.concept')) replaceSvgWithViews(article, section.dataset.mode);
+  }
+
+  function replaceSvgWithViews(article, mode) {
+    const svg = article.querySelector('svg');
+    if (!svg) {
+      article.insertAdjacentHTML('beforeend', '<p class="error">No SVG found in this card.</p>');
+      return;
+    }
+    const url = toDataUrl(svg);
+    const label = article.querySelector('h2')?.textContent ?? 'logo';
+    svg.replaceWith(mode === 'preview' ? previewViews(url, label) : conceptViews(url, label));
+  }
+
+  function conceptViews(url, label) {
+    const ladder = createLadder();
+    for (const size of CONCEPT_SIZES) ladder.append(imageFigure(url, label, size, `${size} px`));
+    ladder.append(pixelFigure(url, label));
+    return ladder;
+  }
+
+  function previewViews(url, label) {
+    const ladder = createLadder();
+    ladder.append(imageFigure(url, label, 256, 'color'));
+    ladder.append(imageFigure(url, label, 256, 'one ink', 'one-ink'));
+    ladder.append(imageFigure(url, label, 256, 'on dark', 'on-dark'));
+    ladder.append(imageFigure(url, label, 96, 'avatar crop', 'avatar'));
+    for (const size of PREVIEW_SIZES) ladder.append(imageFigure(url, label, size, `${size} px`));
+    ladder.append(pixelFigure(url, label));
+    return ladder;
+  }
+
+  function createLadder() {
+    const ladder = document.createElement('div');
+    ladder.className = 'ladder';
+    return ladder;
+  }
+
+  function imageFigure(url, label, size, caption, frameClass = '') {
+    const image = new Image(size, size);
+    image.src = url;
+    image.alt = `${label}, ${caption}`;
+    const frame = document.createElement('span');
+    frame.className = `frame ${frameClass}`.trim();
+    frame.append(image);
+    return figure(frame, caption);
+  }
+
+  // A 16 × 16 canvas shows the real pixels; CSS enlarges it ×8 without smoothing:
+  // https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering
+  function pixelFigure(url, label) {
+    const canvas = document.createElement('canvas');
+    canvas.width = PIXEL_SIZE;
+    canvas.height = PIXEL_SIZE;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', `${label}, ${PIXEL_SIZE} px enlarged ×8`);
+    const image = new Image();
+    image.onload = () => canvas.getContext('2d').drawImage(image, 0, 0, PIXEL_SIZE, PIXEL_SIZE);
+    image.src = url;
+    return figure(canvas, `${PIXEL_SIZE} px ×8`);
+  }
+
+  function figure(content, caption) {
+    const element = document.createElement('figure');
+    const text = document.createElement('figcaption');
+    text.textContent = caption;
+    element.append(content, text);
+    return element;
+  }
+
+  // Each logo becomes its own image, so ids inside one SVG never clash with another's.
+  function toDataUrl(svg) {
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const markup = new XMLSerializer().serializeToString(svg);
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+  }
+</script>

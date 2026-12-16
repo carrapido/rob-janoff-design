@@ -7,7 +7,7 @@ export type ViewBox = { x: number; y: number; width: number; height: number };
 // Channels from 0 to 255, alpha from 0 to 1.
 export type Color = { red: number; green: number; blue: number; alpha: number };
 export type FillRule = 'nonzero' | 'evenodd';
-export type Shape = { contours: Segment[][]; color: Color; fillRule: FillRule; transform: Matrix };
+export type Shape = { pathData: string; contours: Segment[][]; color: Color; fillRule: FillRule; transform: Matrix };
 export type SvgDocument = { viewBox: ViewBox; shapes: Shape[]; notDrawn: string[] };
 
 type Attributes = Record<string, string>;
@@ -128,8 +128,10 @@ function addShape({ name, attributes }: Element, context: Context, reader: Reade
   if (color === 'none') return;
   if (color === undefined) reader.notDrawn.add(`color ${fill} (drawn black)`);
   const opacity = context.opacity * Number(context.inherited['fill-opacity'] ?? 1);
+  const pathData = SHAPES[name](attributes);
   reader.shapes.push({
-    contours: parseContours(SHAPES[name](attributes)),
+    pathData,
+    contours: parseContours(pathData),
     color: { ...(color ?? BLACK), alpha: (color ?? BLACK).alpha * opacity },
     fillRule: context.inherited['fill-rule'] === 'evenodd' ? 'evenodd' : 'nonzero',
     transform: context.transform,

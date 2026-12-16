@@ -4,7 +4,7 @@ import type { Point } from './geometry.ts';
 
 export const EXIT_PASS = 0;
 export const EXIT_PROBLEMS = 1;
-const EXIT_ERROR = 2;
+export const EXIT_ERROR = 2;
 
 export class UsageError extends Error {}
 
@@ -25,6 +25,18 @@ export function readCommandLine<Options extends ParseArgsOptionsConfig>(args: st
   } catch (error) {
     throw new UsageError(error instanceof Error ? error.message : String(error));
   }
+}
+
+// Applies read to each file; one that fails is reported on stderr and left out, so the others still run.
+export function readEach<Result>(files: string[], read: (file: string) => Result): Result[] {
+  return files.flatMap((file) => {
+    try {
+      return [read(file)];
+    } catch (error) {
+      console.error(`skipped ${file}: ${error instanceof Error ? error.message : String(error)}`);
+      return [];
+    }
+  });
 }
 
 export function isPositive(value: number): boolean {

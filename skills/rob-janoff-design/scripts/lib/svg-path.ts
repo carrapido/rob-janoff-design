@@ -41,6 +41,11 @@ export function parseContours(pathData: string): Segment[][] {
   return toContours(readCommands(pathData)).filter((contour) => contour.length > 0);
 }
 
+// The end point of every command: each M, L, H, V, C, S, Q, T and A adds one, Z adds none.
+export function countAnchors(pathData: string): number {
+  return readCommands(pathData).filter(({ letter }) => letter.toUpperCase() !== 'Z').length;
+}
+
 export function coordinateRounding(pathData: string): number {
   const decimals = [...pathData.matchAll(DECIMAL_PLACES)].map((match) => match[1].length);
   return 0.5 / 10 ** Math.max(0, ...decimals);

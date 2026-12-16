@@ -1,6 +1,6 @@
-# Rob Janoff's Case Studies and Design Patterns (Ch. 8 and Appendix)
+# Janoff's Case Studies and Patterns (Chapter 8 and Appendix)
 
-When you design an SVG, use these real archetypes that Janoff created or analyzed in the book:
+Read this while picking the three mark types, when you want a real precedent for one. Learn the move each one makes; never trace or imitate the marks themselves.
 
 ## A. Logos created by Rob Janoff's studio
 1. **Crooz (game developer in Tokyo, Japan):**

@@ -2,8 +2,8 @@
 name: visual-design-coffee
 description: The recommended mark for a new coffee shop, judged on its visual strength and identity from its renders.
 tags: [visual]
-max_turns: 80
-timeout_seconds: 1800
+max_turns: 30
+timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 expected_outcome: logo.svg, logo.png and logo-48.png hold one solid-color mark that reads at a glance, survives at 48 px, is well crafted, fits Tierra Alta, avoids coffee clichés and has one memorable idea.
 ---

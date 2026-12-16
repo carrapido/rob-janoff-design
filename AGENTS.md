@@ -37,11 +37,12 @@ Delete `<skills-directory>/rob-janoff-design/`.
 | Location | Purpose |
 | --- | --- |
 | `skills/rob-janoff-design/SKILL.md` | The skill: workflow the agent follows. |
-| `skills/rob-janoff-design/references/` | Book chapters, and how to draw and test the mark, loaded on demand. |
-| `skills/rob-janoff-design/examples/` | Worked examples with their SVGs (the cat's critique and refresh, three concepts from a sketch); also the README images. |
-| `skills/rob-janoff-design/scripts/` | Node 24 commands: `scale-report.ts` gives the on-screen size of every detail; `render-png.ts` renders the logo to PNG at 256, 48 and 16 px so the agent can look at it. |
+| `skills/rob-janoff-design/references/` | Janoff's method, his case studies, how to draw the mark so it can be checked, and the critique templates, loaded on demand. |
+| `skills/rob-janoff-design/assets/` | `checkpoint.html`, the page the agent fills to show the concepts or the preview. |
+| `skills/rob-janoff-design/examples/` | Three exemplar marks with their construction cards, the cat's critique and refresh, three concepts from a sketch; also the README images. |
+| `skills/rob-janoff-design/scripts/` | Optional Node 24 commands, several files per call: `scale-report.ts` gives the on-screen size of every detail and the anchor count; `render-png.ts` renders PNGs at 256, 48 and 16 px and one combined sheet. Both exit 0 unless `--strict`. |
 | `tests/` | Tests for the scripts. |
-| `evals/` | `claude plugin eval` cases: one per mode (design, critique, refresh), the closing self-critique, and visual cases that judge the logo. |
+| `evals/` | `claude plugin eval` cases: one per mode (design, critique, refresh), the closing self-critique, a run with no scripts and no shell, and visual cases that judge the logo. |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace. |
 | `.github/workflows/test.yml` | CI: `npm test` and `npm run typecheck` on Linux, macOS and Windows for every push. |
 

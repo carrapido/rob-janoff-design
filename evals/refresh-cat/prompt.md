@@ -2,8 +2,8 @@
 name: refresh-cat
 description: Refresh mode keeps what people recognize and offers rebuild, refine and rethink options at the checkpoint.
 tags: [refresh]
-max_turns: 80
-timeout_seconds: 1800
+max_turns: 30
+timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 expected_outcome: A short critique, then three refresh options of growing change (clean rebuild, refine, rethink one element) that keep the cat's silhouette, each shown beside the original, and a stop for the client's pick.
 ---

@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: 'also considered'
+pattern: 'also considered|runners?-up|longlist'
 flags: i
 ---
 

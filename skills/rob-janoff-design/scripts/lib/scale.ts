@@ -1,33 +1,35 @@
 // Turns "the on-screen size of a detail is measurement × px ÷ frame width" into numbers.
-// The rule: references/04-drawing-and-tests.md, section 3.
+// The rule: references/drawing.md, section 4.
 import { flattenContour } from './contours.ts';
 import { closestPointOnSegment, cross, distance, midpoint, subtract, type Point } from './geometry.ts';
-import { readViewBox } from './svg-document.ts';
-import { extractPathData, parseContours } from './svg-path.ts';
+import { readSvgDocument, type Shape, type ViewBox } from './svg-document.ts';
+import { countAnchors } from './svg-path.ts';
 
 export type Detail =
   | { kind: 'gap'; contours: [number, number]; units: number; at: Point }
   | { kind: 'size'; contour: number; units: number; at: Point }
   | { kind: 'stroke-width'; units: number };
 
-export type ScaleReport = { frame: number; details: Detail[]; overlaps: number };
+export type ScaleReport = { frame: number; anchors: number; details: Detail[]; overlaps: number };
 
 type Gap = { distance: number; at: Point };
 type ContourPair = Gap & { first: number; second: number };
+type Mark = { pathData: string; outlines: Point[][] };
 
 // One step per pixel at 256 px keeps the flattened curves within a hundredth of a pixel of the real ones.
 const STEPS_PER_FRAME = 256;
 const STROKE_WIDTH = /stroke-width\s*[:=]\s*["']?\s*([\d.]+)/g;
 
 export function measureScale(svg: string): ScaleReport {
-  const frame = frameSize(svg);
-  const contours = extractPathData(svg)
-    .flatMap((pathData) => parseContours(pathData))
-    .map((segments) => flattenContour(segments, frame / STEPS_PER_FRAME));
+  const { viewBox, shapes } = readSvgDocument(svg);
+  const frame = Math.max(viewBox.width, viewBox.height);
+  const marks = markShapes(shapes, viewBox, frame / STEPS_PER_FRAME);
+  const contours = marks.flatMap((mark) => mark.outlines);
   const pairs = contourPairs(contours);
   const separate = pairs.filter((pair) => pair.distance > 0);
   const details = [...narrowestGaps(contours.length, separate), ...contours.map(contourSize), ...strokeWidths(svg)];
-  return { frame, details: details.sort(bySize), overlaps: pairs.length - separate.length };
+  const anchors = marks.reduce((sum, mark) => sum + countAnchors(mark.pathData), 0);
+  return { frame, anchors, details: details.sort(bySize), overlaps: pairs.length - separate.length };
 }
 
 export function toPixels(units: number, sizeInPixels: number, frame: number): number {
@@ -38,9 +40,26 @@ export function hiddenAt(report: ScaleReport, sizeInPixels: number): Detail[] {
   return report.details.filter((detail) => toPixels(detail.units, sizeInPixels, report.frame) < 1);
 }
 
-function frameSize(svg: string): number {
-  const { width, height } = readViewBox(svg);
-  return Math.max(width, height);
+// The shapes render-png draws (paths and primitives, without hidden or unfilled ones), flattened.
+// A shape that covers the whole frame is the ground the mark sits on, not a detail of it.
+function markShapes(shapes: Shape[], viewBox: ViewBox, spacing: number): Mark[] {
+  return shapes
+    .map((shape) => ({
+      pathData: shape.pathData,
+      outlines: shape.contours.map((segments) => flattenContour(segments, spacing)),
+    }))
+    .filter((mark) => !coversFrame(mark.outlines.flat(), viewBox));
+}
+
+function coversFrame(points: Point[], viewBox: ViewBox): boolean {
+  const xs = points.map((point) => point.x);
+  const ys = points.map((point) => point.y);
+  return (
+    Math.min(...xs) <= viewBox.x &&
+    Math.max(...xs) >= viewBox.x + viewBox.width &&
+    Math.min(...ys) <= viewBox.y &&
+    Math.max(...ys) >= viewBox.y + viewBox.height
+  );
 }
 
 function contourPairs(contours: Point[][]): ContourPair[] {

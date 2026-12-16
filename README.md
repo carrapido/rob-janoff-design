@@ -122,9 +122,23 @@ Ask your agent in plain words. The skill picks one of three modes:
 | Critique | *"Critique our logo: logo.svg"* | A verdict with evidence (renders, on-screen sizes) against Janoff's golden rules, nothing redrawn |
 | Refresh | *"Refresh our logo, people already know it: logo.svg"* | Rebuild, refine and rethink-one-element options beside the original, like the cat above |
 
+## How it works
+
+- **A budget, not a loop.** About 20 tool calls to the concept checkpoint, at most two render-and-fix rounds per concept, each one call for all three. Checks advise; they never block. Reaching the checkpoint is the stop.
+- **It previews with what your agent has.** The skill picks a branch by capability, never by product name:
+
+  | Your agent has | You see | The agent looks by |
+  | --- | --- | --- |
+  | A tool that shows an HTML page (an artifact or page preview) | `assets/checkpoint.html`, filled with the three concepts | One batched render when Node and the scripts are there too |
+  | A shell and Node 24 | One combined sheet of the three concepts | `render-png.ts` and `scale-report.ts`, once for all three |
+  | Neither | The SVG files | Arithmetic from the construction card, and it says "not visually checked" |
+
+  It never searches for or asks you for a missing file or script.
+- **It draws what it can check.** Letters, geometric subjects and briefs without an image start from a construction card (a few named shapes with numbers, overlapped, holes cut with `evenodd`). An organic subject is traced from the image you give it, or reduced to a frontal, symmetric view. `examples/exemplars.md` shows three marks built this way.
+
 ## Evals
 
-`evals/` holds one case per mode (design, critique and refresh), one that takes a design through to its closing self-critique, and visual cases that judge the logo itself, for [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals.md). Each case runs with and without the skill, and graders score it: the commands the agent ran, the files it did or did not write, and an LLM judge for the message it ends with. The agent writes SVGs and runs Node, so the operator grants those tools:
+`evals/` holds one case per mode (design, critique and refresh), one that takes a design through to its closing self-critique, one where the scripts are missing and there is no shell, and visual cases that judge the logo itself, for [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals.md). Each case runs with and without the skill within the budget (30 turns and 600 seconds for a design), and graders score it: that the checkpoint was shown by whichever branch the agent had, that it stayed inside the render budget and never stalled on a missing file, and an LLM judge for the message it ends with. The agent writes SVGs and runs Node, so the operator grants those tools (run `design-no-scripts` without `Bash`):
 
 ```bash
 claude plugin eval . --allow-tools Write Edit Bash "Bash(node *)" "Bash(mkdir *)"
@@ -145,18 +159,21 @@ Every run is a full agent session billed to your account; add `--runs 1` and `--
 ├── tests/                      # Tests for the skill's scripts: npm test
 └── skills/
     └── rob-janoff-design/
-        ├── SKILL.md            # Workflow the agent follows
-        ├── references/         # Loaded on demand
-        │   ├── 01-apple-process.md
-        │   ├── 02-case-studies.md
-        │   ├── 03-rules-and-typography.md
-        │   └── 04-drawing-and-tests.md   # Vectorized drawing, scale and context tests, traps
+        ├── SKILL.md            # Workflow the agent follows: budget, preflight, modes, design steps
+        ├── references/         # Loaded on demand, each says when
+        │   ├── method.md       # Janoff's principles and golden rules, with the book's quotations
+        │   ├── patterns.md     # Janoff's case studies, for precedents
+        │   ├── drawing.md      # Route by subject, construction card, checks by arithmetic, traps
+        │   └── critique.md     # Critique, refresh and self-critique templates
+        ├── assets/
+        │   └── checkpoint.html # Page template the agent fills: three concepts, or the preview
         ├── examples/           # Worked examples, also the README images
+        │   ├── exemplars.md    # Three small marks with their construction cards and SVG code
         │   ├── cat.md          # Critique and refresh of the cat, with the commands' numbers
         │   └── sketch-to-concepts.md     # Three different concepts from one sketch
-        └── scripts/            # Node 24, no dependencies
-            ├── scale-report.ts # On-screen size of every gap, shape and stroke at 256, 48 and 16 px
-            └── render-png.ts   # PNGs at 256, 48 and 16 px and a sheet to look at before showing
+        └── scripts/            # Node 24, no dependencies, optional
+            ├── scale-report.ts # On-screen size of every detail and the anchor count; several files at once
+            └── render-png.ts   # PNGs at 256, 48 and 16 px and one combined sheet for several files
 ```
 
 ## Disclaimer
