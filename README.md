@@ -134,7 +134,7 @@ Ask your agent in plain words. The skill picks one of three modes:
   | Neither | The SVG files | Arithmetic from the construction card, and it says "not visually checked" |
 
   It never searches for or asks you for a missing file or script.
-- **It draws what it can check.** Letters, geometric subjects and briefs without an image start from a construction card (a few named shapes with numbers, overlapped, holes cut with `evenodd`). An organic subject is traced from the image you give it, or reduced to a frontal, symmetric view. `examples/exemplars.md` shows three marks built this way.
+- **It draws what it can check.** Letters, geometric subjects and briefs without an image start from a construction card (a few named shapes with numbers, overlapped, holes cut with `evenodd`). An organic subject is traced from the image you give it, or reduced to a frontal, symmetric view. `examples/exemplars.md` lists three marks built this way.
 
 ## Evals
 
@@ -163,12 +163,13 @@ Every run is a full agent session billed to your account; add `--runs 1` and `--
         ├── references/         # Loaded on demand, each says when
         │   ├── method.md       # Janoff's principles and golden rules, with the book's quotations
         │   ├── patterns.md     # Janoff's case studies, for precedents
-        │   ├── drawing.md      # Route by subject, construction card, checks by arithmetic, traps
+        │   ├── drawing.md      # Route by subject, construction card, checks by arithmetic
+        │   ├── drawing-advanced.md # Node table, optical corrections, traps, script limits
         │   └── critique.md     # Critique, refresh and self-critique templates
         ├── assets/
         │   └── checkpoint.html # Page template the agent fills: three concepts, or the preview
         ├── examples/           # Worked examples, also the README images
-        │   ├── exemplars.md    # Three small marks with their construction cards and SVG code
+        │   ├── exemplars.md    # Index of three small marks, one file each with its card and SVG
         │   ├── cat.md          # Critique and refresh of the cat, with the commands' numbers
         │   └── sketch-to-concepts.md     # Three different concepts from one sketch
         └── scripts/            # Node 24, no dependencies, optional

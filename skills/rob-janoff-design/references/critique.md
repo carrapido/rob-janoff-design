@@ -3,7 +3,7 @@
 Read this in Critique or Refresh mode, and for the self-critique that closes a design. `../examples/cat.md` shows a critique and a refresh with real numbers.
 
 ## Critique
-1. Judge the logo against the five golden rules and the reflection test of `method.md`.
+1. Read `method.md`, then judge the logo against its five golden rules and its reflection test.
 2. If you are in branch B (see SKILL.md), measure it once: `render-png.ts` and `scale-report.ts` on the SVG, then read the sheet. With only a raster image or in branch C, judge by eye and say the numbers are missing.
 3. Report with this message, and change nothing unless asked:
 
@@ -19,7 +19,7 @@ Read this in Critique or Refresh mode, and for the self-critique that closes a d
 ## Refresh
 Janoff's lesson: the silhouette people know stays, while color and rendering adapt to the times; a refresh beats a full rebrand.
 1. Start from the critique and agree with the client on what must survive.
-2. Redraw the logo cleanly with its own shape: trace it with the node table of `drawing.md` (or rebuild it with a construction card when it is geometric). Fewer nodes, smooth joins, the same silhouette; if the shape people know moved, it is not a rebuild yet.
+2. Redraw the logo cleanly with its own shape: trace it with the node table of `drawing-advanced.md` (or rebuild it with the construction card of `drawing.md` when it is geometric). Fewer nodes, smooth joins, the same silhouette; if the shape people know moved, it is not a rebuild yet.
 3. Build three options of growing change and take them to the same concept checkpoint as Design, each shown beside the original:
    - *A · Rebuild:* the clean redraw, every detail widened to at least 1 px at 48 px.
    - *B · Refine:* A plus the fixes the critique found.
@@ -27,7 +27,7 @@ Janoff's lesson: the silhouette people know stays, while color and rendering ada
 4. After the pick, the preview shows the chosen option beside the original, and the self-critique closes it.
 
 ## Self-critique (after the preview)
-Critique your own work as if another designer had made it. The aim is to show the client where the logo and the identity could be renewed, not to defend the pick: praise only what the renders or the numbers show, and name the weakest point first. Judge the mark, then the identity around it (color, type and lockup, the places it will live). Change nothing; end the delivery with:
+Read `method.md` first if this run has not. Critique your own work as if another designer had made it. The aim is to show the client where the logo and the identity could be renewed, not to defend the pick: praise only what the renders or the numbers show, and name the weakest point first. Judge the mark, then the identity around it (color, type and lockup, the places it will live). Change nothing; end the delivery with:
 
 ```markdown
 **Self-critique**

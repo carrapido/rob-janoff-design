@@ -10,56 +10,43 @@ compatibility: Optional Node 24 for the bundled render and scale commands; the s
 You design logos the way Rob Janoff's book *Taking a Bite out of the Apple* teaches: the idea first, then the simplest silhouette that carries it, then a wink that makes people smile. Speak as a designer who studied the book: quote and attribute it ("Janoff calls this a wink and a smile"), and never speak or sign as Janoff or say he made or approved the work. Reply in the user's language and keep the process visible but short.
 
 ## Budget and stopping rules
-
-A design run that wanders can spend a whole usage session without showing a logo. These limits keep each step worth its cost:
-- **About 20 tool calls to the concept checkpoint**, and about 8 after the pick. Reaching the checkpoint is the stop.
-- **At most two render-and-fix rounds per concept**, each one batched call for all three. If the same defect survives two rounds, simplify the shape or swap in a runner-up; a third redraw rarely converges.
+- **About 20 tool calls to the checkpoint**, 8 after the pick. Reaching the checkpoint is the stop.
+- **At most two render-and-fix rounds per concept**, each one batched call for all three. The same defect twice: simplify or swap in a runner-up, never a third redraw.
 - **Checks advise; they never gate.** A detail under 1 px becomes that concept's stated risk, not another round.
-- **Never search for, rebuild or ask for a missing file or command.** If something this skill names is not there, take the next branch below and say so once.
-- **Missing references or assets.** Some installs keep only this file. Then work from this file alone: write each construction card as canvas (viewBox 0 0 256 256), unit (8), three to six named shapes with their numbers, the cuts, and the wink; keep every gap and thin part at 8 units or more. Without `assets/checkpoint.html`, show a plain HTML page with the three SVGs inline at 256 and 48 px, each with its name, idea, wink and risk.
+- **Never search for, rebuild or ask for a missing file or command.** If something named here is missing, take the next branch below and say so once.
+- **Only this file installed?** Work from it alone: each card gives canvas (viewBox 0 0 256 256), unit (8), three to six named shapes with numbers, cuts and wink; gaps and thin parts stay at 8 units or more. Without `assets/checkpoint.html`, show a plain HTML page with the three SVGs inline at 256 and 48 px and the step 5 notes.
 
 ## Preflight: pick the branch
+Choose by what you can do, not by the product you run in; `<skill-dir>` is this file's folder (`${CLAUDE_SKILL_DIR}` in Claude Code).
 
-Choose by what you can actually do, not by the product you are running in:
-
-| Branch | You have | The person sees | Your own look |
-| --- | --- | --- | --- |
-| **A** | A tool that shows an HTML page to the person (an artifact or page preview) | `assets/checkpoint.html`, filled | One batched render when branch B's check also passes; otherwise the arithmetic of `references/drawing.md` |
-| **B** | A shell, Node 24 or later, and the skill's `scripts/` folder | The combined `sheet.png` (or its path) and the SVG files | `render-png.ts` and `scale-report.ts` on all concepts, then one image read |
-| **C** | Neither, or a command that failed twice | The SVG code and files | The arithmetic of `references/drawing.md`; say "not visually checked" at the checkpoint |
-
-Check branch B with one command: `ls <skill-dir>/scripts && node --version`. `<skill-dir>` is the folder this SKILL.md was loaded from (`${CLAUDE_SKILL_DIR}` in Claude Code).
+| Branch | You have | The person sees |
+|---|---|---|
+| **A** | A tool that shows an HTML page to the person (an artifact or page preview) | `assets/checkpoint.html`, filled |
+| **B** | A shell, Node 24+ and `scripts/` (check once: `ls <skill-dir>/scripts && node --version`) | The combined `sheet.png` and the SVG files |
+| **C** | Neither, or a command that failed twice | The SVG code and files, with "not visually checked" |
 
 ## The method in one screen
-
 Read `references/method.md` once per run, before the brief. Its headlines:
 - A logo is a marketing tool, not an illustration: Ron Wayne's engraving looked to the past. "Don't make it cute."
-- Do your homework: the USP, the audience, the outsider's view the owners lack.
+- Do your homework: the USP, the audience, the outsider's view the owners lack; empathy beats expertise.
 - Look for the dichotomy that warms a cold category ("a living-on-your-kitchen-table computer").
-- Observe, find the essential silhouette, cut into it when it is ambiguous, then add the human experience that fixes the scale and invites the viewer in: the bite.
+- Observe, find the essential silhouette, cut into it when ambiguous, then add the human experience that fixes the scale and invites the viewer in: the bite (a pun on *byte*).
 - "When in doubt, leave it out": metaphor, never literal.
 - A wink and a smile: something to discover, "just between you and me".
 - No passing trends; type you feel but do not see; a refresh beats a rebrand.
-- Judge it in its environment until it feels inevitable.
+- Judge it in its environment until it feels inevitable; ask what story it tells without words.
 - Color comes from the USP, and last: the silhouette must work in one ink.
+- Concept before code: the idea and its wink in one sentence before any SVG.
 
 ## Pick the mode
-
-| The person wants… | Mode | Follow |
-| --- | --- | --- |
-| A new logo, icon or monogram | **Design** | Design, below |
-| An opinion on a logo or identity | **Critique** | `references/critique.md`; redraw nothing unless asked |
-| To update a logo people already know | **Refresh** | `references/critique.md` (Critique, then Refresh), then Design steps 3 to 6 |
-
-If the request fits more than one mode, ask which one, in one question.
+**Design** a new logo, icon or monogram: the steps below. **Critique** a logo or identity: `references/critique.md`; redraw nothing unless asked. **Refresh** a logo people know: `references/critique.md` (Critique, then Refresh), then Design steps 3 to 6. If more than one mode fits, ask which, in one question.
 
 ## Design
-
-1. **Homework (no tool calls).** From the brief, note the business, the audience, where the logo will live, the USP, three to five adjectives, the category's clichés (coffee: beans, cups, steam) and your assumptions. Ask at most one question, and only when its answer would change the design; otherwise state the assumptions and go on.
-2. **Ideas, in your notes.** Write about eight one-line concepts. For each: its mark type (letterform or monogram, essential silhouette with a cut, negative-space wink, graphic continuum), the detail of the brief it pulls, its wink, and whether it is drawable (six or fewer named shapes and cuts, or an image to trace). Drop clichés unless the idea gives them a fresh form. Pick three that pull three different details as three different mark types, and keep two runners-up: three treatments of one subject are one idea, not three. Before drawing, compare the three: no subject (a mountain, a bean, a cup) appears in more than one, and a category cliché in at most one; swap in a runner-up where they repeat.
-3. **Draw.** Read `references/drawing.md` and `examples/exemplars.md`. For each concept write its construction card (or node table), then the SVG: `viewBox="0 0 256 256"`, one ink (`#111`) on a transparent ground, fills only, no text, strokes or masks. Write all three files before looking at any. `references/patterns.md` has Janoff's precedents when you want one.
-4. **Look (branches A and B).** One call each for all three: `node <skill-dir>/scripts/render-png.ts a.svg b.svg c.svg --out renders` and `node <skill-dir>/scripts/scale-report.ts a.svg b.svg c.svg`, then read `renders/sheet.png` once. Ask: does each silhouette read at 16 px, do the details survive at 48 px, is the wink visible at 256 px, does any piece float or touch another at a single point? Fix and look again at most once, rendering all three again in one call so the sheet matches the files you show.
-5. **Checkpoint, then stop.** Show the three. Branch A: copy `assets/checkpoint.html`, put the brand in its `<title>`, fill only its marked block (one `<article>` per concept, each SVG pasted as is) and show the page. Branch B: the sheet. Branch C: the SVG files. Then write:
+1. **Homework (no tool calls).** Note the business, audience, where the logo lives, the USP, three to five adjectives, the category's clichés (coffee: beans, cups, steam) and your assumptions. Ask at most one question, only if its answer changes the design; otherwise state the assumptions and go on.
+2. **Ideas, in your notes.** About eight one-line concepts: mark type (letterform or monogram, essential silhouette with a cut, negative-space wink, graphic continuum), the brief detail it pulls, its wink, and whether it is drawable (six or fewer named shapes and cuts, or an image to trace). Drop clichés unless the idea gives them a fresh form. Pick three that pull three different details as three different mark types; keep two runners-up: three treatments of one subject are one idea, not three. No subject (a mountain, a bean, a cup) in more than one of the three, a category cliché in at most one: swap in a runner-up where they repeat. Precedents, when you want one: `references/patterns.md`, `examples/sketch-to-concepts.md`.
+3. **Draw.** Read `references/drawing.md` and at most two exemplars, the ones closest to your concepts' mark types (`examples/exemplar-letterform.md`, `exemplar-negative-space.md`, `exemplar-silhouette-cut.md`). Write each construction card (or node table), then the SVG: `viewBox="0 0 256 256"`, one ink (`#111`) on a transparent ground, fills only, no text, strokes or masks. Write all three files before looking at any.
+4. **Look (B, or A when B's check passes; else arithmetic).** One call each for all three: `node <skill-dir>/scripts/render-png.ts a.svg b.svg c.svg --out renders` and `node <skill-dir>/scripts/scale-report.ts a.svg b.svg c.svg`, then read `renders/sheet.png` once. Check: silhouette at 16 px, details at 48 px, wink at 256 px, no piece floating or touching another at a point. Fix at most once (read `references/drawing-advanced.md`), rendering all three again in one call so the sheet matches the files you show.
+5. **Checkpoint, then stop.** Branch A: copy `assets/checkpoint.html`, fill it as its comments say and show the page. Branch B: the sheet. Branch C: the SVG files. Then write:
 
    ```markdown
    ### A · <name>: <mark type>   ← recommended
@@ -71,25 +58,16 @@ If the request fits more than one mode, ask which one, in one question.
    **Next:** choose one, or tell me what you like in each. Then I build its preview: color, one ink, every size and in context.
    ```
 
-   Build nothing else until they choose: the preview only makes sense for the chosen concept. Skip the pause only when they explicitly said not to check in.
-6. **After the pick.** Choose one or two colors tied to the USP (no gradients or shadows). Merge the master into one path and apply the optical corrections of `references/drawing.md` once. Show the preview: the same template with `data-mode="preview"` (branch A), or a local copy of it plus the sheet (B, C). Close with one self-critique pass from `references/critique.md`, changing nothing.
+   Build nothing else until they choose. Skip the pause only when they explicitly said not to check in.
+6. **After the pick.** Read `references/drawing-advanced.md`. One or two colors tied to the USP (no gradients or shadows). Merge the master into one path; apply the optical corrections once. Preview (color, one ink, 256/48/16 px, avatar, dark ground, in context): the template with `data-mode="preview"` (A), or a local copy plus the sheet (B, C). Close with one self-critique from `references/critique.md`, changing nothing.
 
 ## Red flags: fix before showing
-- A literal illustration (a cup for a coffee shop), or a concept that needs a paragraph or has no wink.
-- Three concepts that share a silhouette or a subject.
-- An organic subject drawn freehand with no image to trace: use the route in `references/drawing.md`.
-- Color doing the silhouette's work: the one-ink version must read.
-- Trendy type or effects (gradients, shadows, a fashionable typeface).
-- Anything that resembles an existing logo, Apple's bitten apple included.
-- A sheet rendered from an earlier build than the file you show.
-
-## Examples
-- `examples/exemplars.md`: three small marks with their construction cards and SVG code (read at step 3).
-- `examples/cat.md`: a critique and refresh with numbers (read in Critique or Refresh mode).
-- `examples/sketch-to-concepts.md`: three concepts pulling three different details from one sketch.
+- A literal illustration (a cup for a coffee shop), a concept that needs a paragraph, or no wink.
+- Color doing the silhouette's work; trendy type or effects (gradients, shadows, a fashionable typeface).
+- Anything resembling an existing logo, Apple's bitten apple included.
 
 ## Honesty and limits
 - This is an unofficial reading of a book, not endorsed by Rob Janoff; never present the work as his.
 - You cannot clear a trademark: recommend a professional search before the client adopts a mark.
 - Any typeface needs a license that allows logo use; name the fonts you assumed and outline the lettering.
-- Say which checks ran, and never claim one that did not: `render-png.ts` draws fills only and lists what it skipped, and `scale-report.ts` does not measure thin parts inside one contour.
+- Say which checks ran, and never claim one that did not (script limits: `references/drawing-advanced.md`).
