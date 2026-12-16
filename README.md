@@ -170,6 +170,7 @@ Every run is a full agent session billed to your account; add `--runs 1` and `--
         │   └── checkpoint.html # Page template the agent fills: three concepts, or the preview
         ├── examples/           # Worked examples, also the README images
         │   ├── exemplars.md    # Index of three small marks, one file each with its card and SVG
+        │   ├── exemplar-*.md   # Tinta (letterform), Puente (negative space), Gato Negro (silhouette and cut)
         │   ├── cat.md          # Critique and refresh of the cat, with the commands' numbers
         │   └── sketch-to-concepts.md     # Three different concepts from one sketch
         └── scripts/            # Node 24, no dependencies, optional
