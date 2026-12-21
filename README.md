@@ -172,7 +172,10 @@ Every run is a full agent session billed to your account; add `--runs 1` and `--
         │   ├── exemplars.md    # Index of three small marks, one file each with its card and SVG
         │   ├── exemplar-*.md   # Tinta (letterform), Puente (negative space), Gato Negro (silhouette and cut)
         │   ├── cat.md          # Critique and refresh of the cat, with the commands' numbers
-        │   └── sketch-to-concepts.md     # Three different concepts from one sketch
+        │   ├── sketch-to-concepts.md     # Three different concepts from one sketch
+        │   ├── bakery-concepts.md        # Miga bakery: brief to three concepts with construction cards
+        │   ├── lighthouse-refresh.md     # Farol uptime tool: critique and refresh (WARN → PASS)
+        │   └── audio-studio.md           # Compás audio studio: ruler-and-compass arcs and evenodd fix
         └── scripts/            # Node 24, no dependencies, optional
             ├── scale-report.ts # On-screen size of every detail and the anchor count; several files at once
             └── render-png.ts   # PNGs at 256, 48 and 16 px and one combined sheet for several files
